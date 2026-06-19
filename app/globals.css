@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-honey-50: #FFF8E7;
+  --color-honey-100: #FFEBB3;
+  --color-honey-200: #FFDD80;
+  --color-honey-300: #FFCF4D;
+  --color-honey-400: #F5A623;
+  --color-honey-500: #E09614;
+  --color-honey-600: #C47D0A;
+  --color-honey-700: #A36400;
+  --color-honey-800: #7F4D00;
+  --color-honey-900: #5C3800;
+  --color-dark-base: #0F0F0F;
+  --color-dark-card: #1A1A1A;
+  --color-dark-card-hover: #242424;
+  --color-organic: #4CAF50;
+  --color-cream: #FFF8E7;
+  --font-arabic: 'Tajawal', sans-serif;
+  --animate-gradient: gradient 8s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-honey-drip: honey-drip 3s ease-in-out infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(245, 166, 35, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(245, 166, 35, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes honey-drip {
+  0%, 100% { transform: translateY(-10px); opacity: 0.7; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+
+:root {
+  --background: #0F0F0F;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #F5A623 #1A1A1A;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #F5A623;
+  border-radius: 3px;
+}
+
+.honey-gradient {
+  background: linear-gradient(135deg, #F5A623 0%, #D4850A 50%, #0F0F0F 100%);
+  background-size: 200% 200%;
+  animation: gradient 8s ease infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #F5A623, #FFCF4D, #F5A623);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.glass {
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 166, 35, 0.1);
+}
+
+.hexagon-clip {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.hexagon-bg {
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.15), rgba(212, 133, 10, 0.05));
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  transition: all 0.3s ease;
+}
+
+.hexagon-bg:hover {
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.25), rgba(212, 133, 10, 0.1));
+  border-color: rgba(245, 166, 35, 0.5);
+  box-shadow: 0 0 30px rgba(245, 166, 35, 0.2);
+}
